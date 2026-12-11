@@ -22,10 +22,11 @@ Record the selected artwork's provenance and quoted generation brief in `art/REA
 
 ## Release Updates
 
-The updater owns the block between `<!-- releases:start -->` and `<!-- releases:end -->`.
-Preserve exactly one ordered pair of standalone marker lines and preserve all surrounding content.
-Keep project names, release tags, dates, and URLs faithful to the release API.
-An API error must leave the README unchanged.
+Each project in Selected Projects carries a release span, from `<!-- release:OWNER/REPO -->` to `<!-- /release -->` on one line.
+The updater owns the text inside each span and preserves everything outside it, including the project's name, link, and description.
+Keep at most one span on a line.
+Release tags, dates, and URLs stay faithful to the release API, and a repository without a stable release reads as unreleased.
+An API error or a malformed span must leave the README unchanged.
 Run verification after regeneration and before publishing a bot commit.
 Local regression tests use fixtures and make no network requests.
 
